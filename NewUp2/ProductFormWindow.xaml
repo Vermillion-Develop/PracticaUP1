@@ -1,0 +1,60 @@
+﻿<Window x:Class="NewUp2.ProductFormWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:NewUp2"
+        xmlns:help="clr-namespace:NewUp2.HelpMethods"
+        mc:Ignorable="d"
+        Height="400" Width="600">
+    <Window.Resources>
+        <help:ImagesConverter x:Key="ImgHelp"/>
+    </Window.Resources>
+    <Grid x:Name="grid_product" RowDefinitions="50*,50*" ColumnDefinitions="50*, 50*">
+        <Image Grid.Column="0" Width="150" Height="150" Source="{Binding Image, Converter={StaticResource ImgHelp}}"/>
+        <WrapPanel Grid.Column="1" Orientation="Vertical" Width="250">
+            <TextBlock TextWrapping="Wrap">
+                <Run Text="Прозводитель: "/>
+                <Run Text="{Binding Production.Name}"/>
+            </TextBlock>
+            <TextBlock TextWrapping="Wrap" >
+                <Run Text="Название: "/>
+                <Run Text="{Binding Name}"/>
+            </TextBlock>
+            <TextBlock TextWrapping="Wrap" Text="{Binding SecondCategory.Category.Name}"/>
+            <TextBlock TextWrapping="Wrap" Text="{Binding Price}"/>
+            <TextBlock TextWrapping="Wrap" Text="{Binding Sostav}"/>
+            <TextBlock TextWrapping="Wrap" Text="{Binding Description}"/>
+        </WrapPanel>
+        <WrapPanel Grid.Column="1" Grid.Row="1" Width="250" Orientation="Vertical">
+            <ListView SelectionChanged="listSizes_SelectionChanged" SelectionMode="Single" x:Name="listSizes" d:ItemsSource="{d:SampleData ItemCount=5}" VerticalAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                <ListView.ItemTemplate >
+                    <DataTemplate>
+                        <TextBlock Cursor="Hand" Text="{Binding SizeName}"/>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+                <ListView.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel Orientation="Horizontal"/>
+                    </ItemsPanelTemplate>
+                </ListView.ItemsPanel>
+                <ListView.ItemContainerStyle>
+                    <Style TargetType="ListViewItem">
+                        <Setter Property="IsEnabled" Value="{Binding IsAvailable}" />
+                        <Setter Property="Foreground" Value="#05CB05"/>
+                    </Style>
+                </ListView.ItemContainerStyle>
+            </ListView>
+        </WrapPanel>
+        <StackPanel Grid.Row="1" VerticalAlignment="Center" Orientation="Vertical">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,5">
+                <Button Content="-" Width="25" Height="25" Click="Button_Minus"/>
+                <TextBox x:Name="quantityBox" Width="35" Margin="5,0,5,0" TextChanged="quantityBox_TextChanged"/>
+                <Button Content="+" Width="25" Height="25" Click="Button_Add"/>
+            </StackPanel>
+            <Button Cursor="Hand" Background="#05CB05" Foreground="White" Margin="0,0,0,5" Content="В корзину" HorizontalAlignment="Stretch" Click="Button_AddInCart"/>
+            <Button Cursor="Hand" Background="Red" Foreground="White" Content="Назад" HorizontalAlignment="Stretch" Click="GoBack"/>
+        </StackPanel>
+    </Grid>
+    
+</Window>

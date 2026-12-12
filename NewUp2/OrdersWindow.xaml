@@ -1,0 +1,38 @@
+﻿<Window x:Class="NewUp2.OrdersWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:NewUp2"
+        xmlns:help="clr-namespace:NewUp2.HelpMethods"
+        mc:Ignorable="d"
+        Title="Главная" Height="650" Width="1000">
+    <Window.Resources>
+        <help:ColorConverter x:Key="ColorHelp"/>
+        <help:ImagesConverter x:Key="ImageHelp"/>
+    </Window.Resources>
+    <Grid RowDefinitions="20*,80*">
+        <StackPanel Grid.Row="0">
+            <Button Content="Назад" Background="Red" Foreground="White" Click="Exit"/>
+        </StackPanel>
+        <ListView Grid.Row="1" HorizontalContentAlignment="Stretch" x:Name="listOrders" SelectionChanged="OpenSelectedOrder" Cursor="Hand" SelectionMode="Single">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Grid>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                            <TextBlock Text="Дата заказа: "/>
+                            <TextBlock Text="{Binding DateOrder}"/>
+                            <TextBlock Margin="5,0,0,0">
+                             <Run Text="Заказчик:"/>
+                             <Run Text="{Binding User.Name}"/>
+                             <Run Text="{Binding User.Surname}"/>
+                             <Run Text="{Binding User.Patronymic}"/>
+                            </TextBlock>
+                        </StackPanel>
+                        <Button Content="X" Visibility="{Binding DeleteButtonVisibility, RelativeSource={RelativeSource AncestorType=Window}}" HorizontalAlignment="Right" VerticalAlignment="Center" Background="red" Foreground="White" Width="25" Height="25" Click="ButtonRemoveOrder"/>
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</Window>
